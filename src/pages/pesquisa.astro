@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import eventos from '../data/eventos.json';
+import publicacoes from '../data/publicacoes.json';
+import site from '../data/site.json';
+import { u } from '../lib/url';
+
+const doi = 'https://doi.org/10.11606/D.27.2025.tde-23012026-133055';
+const pdf = 'https://teses.usp.br/teses/disponiveis/27/27162/tde-23012026-133055/publico/LucasCorreaAraujoJoaoPPGACVersaoOriginal11227751.pdf';
+const usp = 'https://teses.usp.br/teses/disponiveis/27/27162/tde-23012026-133055/pt-br.html';
+const tituloTese = 'A curadoria em artes cênicas como ato pedagógico';
+const resumoTese = 'Investiga a curadoria pedagógica em festivais de artes cênicas como campo emergente onde práticas curatoriais e educativas se entrelaçam. Fundamentada em Rancière, Helguera e Vásquez, analisa festivais como MITsp, Teatro a Mil, Mirada e Reside, e demonstra que a curadoria pedagógica se consolida como linguagem autônoma, capaz de instaurar processos críticos, criativos e formativos.';
+const palavras = ['curadoria pedagógica', 'festivais de artes cênicas', 'virada educativa', 'emancipação do espectador'];
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Thesis',
+  name: tituloTese,
+  inLanguage: 'pt-BR',
+  abstract: resumoTese,
+  keywords: palavras.join(', '),
+  datePublished: '2025',
+  inSupportOf: 'Mestrado em Artes Cênicas',
+  author: { '@type': 'Person', '@id': new URL(u('/'), Astro.site).href + '#pessoa', name: site.nome },
+  sourceOrganization: { '@type': 'CollegeOrUniversity', name: 'Universidade de São Paulo' },
+  url: usp,
+  sameAs: doi,
+};
+---
+<Base titulo="Pesquisa" aba="pesquisa" jsonld={jsonld} descricao="Dissertação de mestrado na ECA-USP sobre a curadoria em artes cênicas como ato pedagógico, com PDF, DOI e citação em ABNT.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Pesquisa</h1>
+    <p class="guia">Publicações acadêmicas sobre curadoria, artes cênicas e educação.</p>
+    <article class="tese">
+      <p class="dados">Dissertação de mestrado, ECA-USP, 2025</p>
+      <h2>{tituloTese}</h2>
+      <p>{resumoTese}</p>
+      <p class="dados">Programa de Pós-Graduação em Artes Cênicas, Escola de Comunicações e Artes, Universidade de São Paulo. Orientador: Prof. Dr. Antônio Carlos de Araújo Silva. Defesa em novembro de 2025.</p>
+      <ul class="palavras" aria-label="Palavras-chave">
+        {palavras.map((p) => <li>{p}</li>)}
+      </ul>
+      <div class="acoes">
+        <a class="botao" href={pdf} target="_blank" rel="noopener">Baixar o PDF</a>
+        <a class="botao botao-linha" href={usp} target="_blank" rel="noopener">Ver na biblioteca da USP</a>
+        <a class="botao botao-linha" href={doi} target="_blank" rel="noopener">Abrir o DOI</a>
+      </div>
+      <div class="citacao">
+        <h3>Como citar (ABNT)</h3>
+        <p id="texto-citacao">JOÃO, Lucas Correa Araújo. A curadoria em artes cênicas como ato pedagógico. 2025. Dissertação (Mestrado em Artes Cênicas) – Escola de Comunicações e Artes, Universidade de São Paulo, São Paulo, 2025. DOI: 10.11606/D.27.2025.tde-23012026-133055.</p>
+        <button class="botao botao-linha botao-pequeno" type="button" data-copiar="#texto-citacao" data-aviso="aviso-citacao" data-ok="Citação copiada.">Copiar citação</button>
+        <p class="aviso" id="aviso-citacao" aria-live="polite"></p>
+      </div>
+    </article>
+
+    {publicacoes.itens.length > 0 && (
+      <section class="secao">
+        <h2>Outras publicações</h2>
+        <ul class="publicacoes">
+          {publicacoes.itens.map((p) => (
+            <li>
+              <span class="meta">{[p.tipo, p.ano].filter(Boolean).join(', ')}</span>
+              <h3>{p.titulo}</h3>
+              {p.onde && <p>{p.onde}</p>}
+              {p.resumo && <p>{p.resumo}</p>}
+              {p.link && <p><a class="botao botao-linha botao-pequeno" href={p.link} target="_blank" rel="noopener">Ler</a></p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="secao">
+      <h2>Seminários, eventos e formações</h2>
+      <ul class="pares estreita">
+        {eventos.itens.map((e) => <li><em>{e.tipo}</em><span>{e.texto}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

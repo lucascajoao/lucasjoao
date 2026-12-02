@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Filtros from '../components/Filtros.astro';
+import galeria from '../data/galeria.json';
+import { u } from '../lib/url';
+
+const fotos = galeria.itens.filter((f) => f.imagem);
+const categorias = [...new Set(fotos.map((f) => f.categoria).filter(Boolean))];
+---
+<Base titulo="Galeria" aba="galeria" semIndice={fotos.length === 0} descricao="Fotos de processos de teatro, artes visuais e materiais didáticos de Lucas Correa Araújo João.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Galeria</h1>
+    {fotos.length > 0 ? (
+      <Fragment>
+        <p class="guia">Registros de processos em sala de aula, no palco e na mesa de edição. Clique em uma foto para ampliar.</p>
+        <Filtros para="grade" temas={categorias} rotulo="Filtrar fotos por categoria" />
+        <ul class="grade" id="grade" data-filtravel>
+          {fotos.map((f) => (
+            <li data-temas={f.categoria}>
+              <button type="button" data-foto={u(f.imagem)} data-titulo={f.titulo} aria-label={`Ampliar: ${f.titulo}`}>
+                <span class="quadro-foto"><img src={u(f.imagem)} alt={f.titulo} loading="lazy"></span>
+                <span class="legenda">{f.titulo}<small>{[f.categoria, f.ano].filter(Boolean).join(', ')}</small></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <dialog class="luz" id="luz" aria-label="Foto ampliada">
+          <div class="luz-imagem"><img id="luz-img" src="" alt=""></div>
+          <div class="luz-barra">
+            <p id="luz-legenda"></p>
+            <div class="luz-botoes">
+              <button class="botao botao-linha botao-pequeno" type="button" id="luz-anterior">Anterior</button>
+              <button class="botao botao-linha botao-pequeno" type="button" id="luz-proxima">Próxima</button>
+              <button class="botao botao-pequeno" type="button" id="luz-fechar">Fechar</button>
+            </div>
+          </div>
+        </dialog>
+      </Fragment>
+    ) : (
+      <p class="vazio">Ainda não há fotos publicadas.</p>
+    )}
+  </div>
+</Base>
+
+<script>
+  const luz = document.getElementById('luz') as HTMLDialogElement | null;
+  if (luz) {
+    const img = document.getElementById('luz-img') as HTMLImageElement;
+    const legenda = document.getElementById('luz-legenda')!;
+    let atual = 0;
+    const visiveis = () => Array.from(document.querySelectorAll<HTMLButtonElement>('#grade li:not([hidden]) button'));
+    const abrir = (i: number) => {
+      const lista = visiveis();
+      if (!lista.length) return;
+      atual = (i + lista.length) % lista.length;
+      const b = lista[atual];
+      img.src = b.dataset.foto || '';
+      img.alt = b.dataset.titulo || '';
+      legenda.textContent = `${b.dataset.titulo} (${atual + 1} de ${lista.length})`;
+      if (!luz.open) luz.showModal();
+    };
+    document.querySelectorAll<HTMLButtonElement>('#grade button').forEach((b) => b.addEventListener('click', () => abrir(visiveis().indexOf(b))));
+    document.getElementById('luz-anterior')!.addEventListener('click', () => abrir(atual - 1));
+    document.getElementById('luz-proxima')!.addEventListener('click', () => abrir(atual + 1));
+    document.getElementById('luz-fechar')!.addEventListener('click', () => luz.close());
+    luz.addEventListener('click', (e) => { if (e.target === luz) luz.close(); });
+    luz.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') abrir(atual - 1);
+      if (e.key === 'ArrowRight') abrir(atual + 1);
+    });
+  }
+</script>

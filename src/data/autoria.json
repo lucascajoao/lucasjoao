@@ -1,0 +1,9 @@
+{
+  "itens": [
+    { "quando": "Mar 2026", "ate": "até hoje", "ativo": true, "onde": "Editora Opet", "funcao": "Autor de Arte, Ensino Médio, PNLD", "texto": "Autoria de coleção de Arte para o Ensino Médio alinhada à BNCC, com ênfase em arte afro-brasileira, diáspora e contemporaneidade.", "temas": ["Autoria"] },
+    { "quando": "Mar 2025", "ate": "a fev 2026", "ativo": false, "onde": "Hachura", "funcao": "Editor especialista de Arte, PNLD 2027 e 2028", "texto": "Edição e elaboração de conteúdos de Arte para o programa nacional, com integração de referências afro-brasileiras e indígenas, alinhamento à BNCC e colaboração com equipe editorial.", "temas": ["Edição"] },
+    { "quando": "Set 2025", "ate": "a jan 2026", "ativo": false, "onde": "Editora Construir", "funcao": "Autor de Arte, EFAF", "texto": "Reformulação de material didático do componente Arte para o Ensino Fundamental Anos Finais.", "temas": ["Autoria"] },
+    { "quando": "Abr 2022", "ate": "a dez 2022", "ativo": false, "onde": "Instituto Poiesis, Governo de SP", "funcao": "Orientador artístico no Programa de Qualificação em Artes", "texto": "Orientação de processos criativos de grupos teatrais do interior paulista em política pública estadual.", "temas": ["Orientação artística"] },
+    { "quando": "Dez 2021", "ate": "a mar 2022", "ativo": false, "onde": "Camino Education", "funcao": "Autor de Arte e Projeto de Vida, plataforma CLOE", "texto": "Elaboração de avaliações em Arte e Projeto de Vida para plataforma digital educacional.", "temas": ["Autoria"] }
+  ]
+}

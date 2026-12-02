@@ -1,0 +1,166 @@
+---
+import '@fontsource/bebas-neue';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../styles/site.css';
+import { getCollection } from 'astro:content';
+import site from '../data/site.json';
+import galeria from '../data/galeria.json';
+import { u, RESERVADOS } from '../lib/url';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  imagem?: string;
+  tipo?: 'website' | 'article' | 'profile';
+  aba?: string;
+  lang?: string;
+  jsonld?: object;
+  semIndice?: boolean;
+}
+const { titulo, descricao, imagem, tipo = 'website', aba = '', lang = 'pt-BR', jsonld, semIndice = false } = Astro.props;
+
+const tituloCompleto = titulo
+  ? `${titulo} | ${site.nome}`
+  : `${site.nome} | Professor de Arte e Teatro, autor e pesquisador`;
+const resumo = descricao || site.descricao;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const imagemSocial = new URL(u(imagem || '/og.png'), Astro.site).href;
+
+const paginasNoMenu = (await getCollection('paginas', (p) => !p.data.rascunho && p.data.menu && !RESERVADOS.includes(p.id)))
+  .sort((a, b) => a.data.ordem - b.data.ordem);
+const temFotos = galeria.itens.some((f) => f.imagem);
+
+const abas = [
+  { id: 'inicio', nome: 'Início', href: '/' },
+  { id: 'trajetoria', nome: 'Trajetória', href: '/trajetoria/' },
+  { id: 'autoria', nome: 'Autoria', href: '/autoria/' },
+  { id: 'pesquisa', nome: 'Pesquisa', href: '/pesquisa/' },
+  { id: 'projetos', nome: 'Projetos', href: '/projetos/' },
+  ...(temFotos ? [{ id: 'galeria', nome: 'Galeria', href: '/galeria/' }] : []),
+  { id: 'escritos', nome: 'Escritos', href: '/escritos/' },
+  ...paginasNoMenu.map((p) => ({ id: p.id, nome: p.data.titulo, href: `/${p.id}/` })),
+  { id: 'contato', nome: 'Contato', href: '/contato/' },
+];
+---
+<!DOCTYPE html>
+<html lang={lang} data-tema="quadro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{tituloCompleto}</title>
+  <meta name="description" content={resumo}>
+  <link rel="canonical" href={canonica}>
+  {semIndice && <meta name="robots" content="noindex">}
+  <link rel="alternate" hreflang="pt-BR" href={new URL(u('/'), Astro.site).href}>
+  <link rel="alternate" hreflang="en" href={new URL(u('/en/'), Astro.site).href}>
+  <meta property="og:type" content={tipo}>
+  <meta property="og:site_name" content={site.nome}>
+  <meta property="og:title" content={titulo || site.nome}>
+  <meta property="og:description" content={resumo}>
+  <meta property="og:url" content={canonica}>
+  <meta property="og:image" content={imagemSocial}>
+  <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')}>
+  <link rel="alternate" type="application/rss+xml" title={`Escritos de ${site.nomeCurto}`} href={u('/rss.xml')}>
+  <meta name="theme-color" content="#123A30">
+  <script is:inline>
+    try { if (localStorage.getItem('tema') === 'papel') document.documentElement.setAttribute('data-tema', 'papel'); } catch (e) {}
+  </script>
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+</head>
+<body>
+<a class="pular" href="#conteudo">{lang === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+
+<header class="topo">
+  <div class="miolo topo-linha">
+    <a class="marca" href={u('/')}>{site.nomeCurto}</a>
+    <button class="tema" id="tema" type="button">Tema claro</button>
+  </div>
+  <nav class="miolo abas" aria-label="Seções do site">
+    {abas.map((a) => (
+      <a href={u(a.href)} aria-current={a.id === aba ? 'page' : undefined}>{a.nome}</a>
+    ))}
+  </nav>
+</header>
+
+<main id="conteudo" class="miolo">
+  <slot />
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <span>© {new Date().getFullYear()} {site.nome}</span>
+    <nav aria-label="Outros links">
+      <a href={site.linkedin} target="_blank" rel="noopener me">LinkedIn</a>
+      <a href={site.lattes} target="_blank" rel="noopener me">Lattes</a>
+      <a href={u('/rss.xml')}>RSS</a>
+      {lang === 'en' ? <a href={u('/')} hreflang="pt-BR">Português</a> : <a href={u('/en/')} hreflang="en">English</a>}
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const semAcento = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  // Tema claro ou escuro, lembrado neste navegador.
+  const botaoTema = document.getElementById('tema');
+  const raiz = document.documentElement;
+  const rotular = () => { if (botaoTema) botaoTema.textContent = raiz.getAttribute('data-tema') === 'papel' ? 'Tema escuro' : 'Tema claro'; };
+  rotular();
+  botaoTema?.addEventListener('click', () => {
+    const novo = raiz.getAttribute('data-tema') === 'papel' ? 'quadro' : 'papel';
+    raiz.setAttribute('data-tema', novo);
+    try { localStorage.setItem('tema', novo); } catch (e) {}
+    rotular();
+  });
+
+  // A aba atual fica visível na barra em telas estreitas.
+  document.querySelector('.abas a[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+  // Listas com filtro por tema e busca.
+  document.querySelectorAll<HTMLElement>('[data-filtravel]').forEach((lista) => {
+    const id = lista.id;
+    const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>(`[data-filtros="${id}"] button`));
+    const busca = document.querySelector<HTMLInputElement>(`[data-busca="${id}"]`);
+    const contagem = document.querySelector<HTMLElement>(`[data-contagem="${id}"]`);
+    const vazio = document.querySelector<HTMLElement>(`[data-vazio="${id}"]`);
+    let tema = '';
+    const aplicar = () => {
+      const termo = semAcento(busca?.value.trim() || '');
+      let n = 0;
+      Array.from(lista.children).forEach((li) => {
+        const item = li as HTMLElement;
+        const ok = (!tema || (item.dataset.temas || '').split('|').includes(tema))
+          && (!termo || semAcento(item.textContent || '').includes(termo));
+        item.hidden = !ok;
+        if (ok) n++;
+      });
+      if (contagem) contagem.textContent = `${n} ${n === 1 ? contagem.dataset.um : contagem.dataset.varios}`;
+      if (vazio) vazio.hidden = n > 0;
+    };
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      tema = b.dataset.tema || '';
+      botoes.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      aplicar();
+    }));
+    busca?.addEventListener('input', aplicar);
+    aplicar();
+  });
+
+  // Botões de copiar.
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const aviso = document.getElementById(b.dataset.aviso || '');
+      const texto = b.dataset.copiar?.startsWith('#')
+        ? document.querySelector(b.dataset.copiar)?.textContent || ''
+        : b.dataset.copiar || '';
+      const dizer = (m: string) => { if (aviso) { aviso.textContent = m; setTimeout(() => { aviso.textContent = ''; }, 4000); } };
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(texto.trim()).then(() => dizer(b.dataset.ok || 'Copiado.'), () => dizer('Não foi possível copiar. Selecione o texto e copie manualmente.'));
+      else dizer('Não foi possível copiar. Selecione o texto e copie manualmente.');
+    });
+  });
+</script>
+</body>
+</html>

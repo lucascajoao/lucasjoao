@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { u } from '../lib/url';
+---
+<Base titulo="About (English)" lang="en" descricao="Lucas Correa Araújo João is an Art and Drama teacher, textbook author and researcher based in Santos, Brazil.">
+  <div class="pagina artigo">
+    <h1>Lucas Correa Araújo João</h1>
+    <p class="meta">Art and Drama teacher, textbook author and researcher. Santos, Brazil.</p>
+    <div class="prosa">
+      <p>I have taught Art, Drama and English since 2018, in public, private and international schools on the coast of São Paulo, including IB PYP classrooms taught in English. I currently teach Art, Drama and bilingual projects at Escola Verde, in Santos.</p>
+      <p>Alongside teaching, I write and edit Art textbooks aligned with the Brazilian national curriculum (BNCC) and the national textbook programme (PNLD), with an emphasis on Afro-Brazilian art, diaspora and contemporary practice.</p>
+      <p>I hold a Master's degree in Performing Arts from the University of São Paulo (USP). My dissertation, written in Portuguese, studies curating in performing arts festivals as a pedagogical act.</p>
+      <h2>Education</h2>
+      <ul>
+        <li>Master's in Performing Arts, University of São Paulo (2023 to 2025)</li>
+        <li>MBA in School Management, USP / Esalq (2023 to 2024)</li>
+        <li>Teaching degrees in Performing Arts (USP), Pedagogy (Universidade Católica de Santos) and Portuguese and English (UNISANTA)</li>
+      </ul>
+      <h2>Languages</h2>
+      <p>Portuguese (native), English (C1), Spanish (intermediate).</p>
+      <h2>Contact</h2>
+      <p>I am open to editorial collaborations, curriculum projects, bilingual education consulting and educational curating. Write to <a href={`mailto:${site.email}`}>{site.email}</a> or find me on <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <p><a href={u('/pesquisa/')}>Read the dissertation (in Portuguese)</a></p>
+    </div>
+  </div>
+</Base>

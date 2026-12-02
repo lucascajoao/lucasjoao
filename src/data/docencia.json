@@ -1,0 +1,10 @@
+{
+  "itens": [
+    { "quando": "Jan 2024", "ate": "até hoje", "ativo": true, "onde": "Escola Verde", "funcao": "Professor de Arte, Teatro e Bilíngue, em Santos, SP", "texto": "Arte para 6º ao 9º ano (Unidades Itararé e Praia). Teatro extracurricular para EFAF e Ensino Médio. Projetos bilíngues ESL para grupos multietários com abordagem comunicativa.", "temas": ["Arte", "Teatro", "Inglês"] },
+    { "quando": "Out 2023", "ate": "a dez 2025", "ativo": false, "onde": "UNIVESP", "funcao": "Facilitador de Aprendizagem", "texto": "Orientação de Projetos Integradores nas graduações em Computação, Pedagogia e Letras, na modalidade EaD.", "temas": ["Ensino superior"] },
+    { "quando": "Jan 2023", "ate": "a dez 2024", "ativo": false, "onde": "Red House International School", "funcao": "IB Visual Arts & Performing Arts Teacher (PYP), em inglês", "texto": "Instrução em inglês para Early Years e Elementary. Co-design de unidades transdisciplinares, portfólios investigativos e avaliação formativa com famílias internacionais.", "temas": ["Arte", "Teatro", "Inglês"] },
+    { "quando": "Jan 2023", "ate": "a jun 2024", "ativo": false, "onde": "Escola Americana de Santos", "funcao": "Drama Teacher, bilíngue PT/EN", "texto": "Teatro bilíngue para Educação Infantil: expressão corporal, improvisação e oralidade em inglês.", "temas": ["Teatro", "Inglês"] },
+    { "quando": "Out 2021", "ate": "a fev 2024", "ativo": false, "onde": "Escola Castelinho e Colégio Alicerce", "funcao": "Professor de Arte e Teatro, em São Vicente, SP", "texto": "Arte para EFAF e Teatro para EFAI e EFAF. Criação de currículos próprios, direção e dramaturgia de cenas estudantis para festivais.", "temas": ["Arte", "Teatro"] },
+    { "quando": "Jan 2018", "ate": "a abr 2019", "ativo": false, "onde": "Programa Escola Total, SEDUC Santos", "funcao": "Arte-educador na Jornada Ampliada", "texto": "Teatro nos núcleos Marina Magalhães, Cais Arena e Cleóbulo, com crianças de 6 a 15 anos de mais de 10 escolas da rede pública de Santos.", "temas": ["Teatro"] }
+  ]
+}

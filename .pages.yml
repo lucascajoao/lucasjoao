@@ -1,0 +1,339 @@
+# Configuração do painel de edição (Pages CMS, em app.pagescms.org).
+# Cada bloco em "content" vira um item no menu do painel.
+
+media:
+  input: public/media
+  output: /media
+  rename: safe
+  categories: [image]
+
+content:
+  - name: escritos
+    label: Escritos (posts)
+    type: collection
+    path: src/content/escritos
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: titulo
+      sort: data
+      order: desc
+      fields: [titulo, data, rascunho]
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: data
+        label: Data
+        type: date
+        required: true
+      - name: temas
+        label: Temas
+        description: Um tema por linha. Eles viram os filtros da página Escritos.
+        type: string
+        list: true
+      - name: resumo
+        label: Resumo
+        description: Uma ou duas frases. Aparece na lista de textos, no Google e ao compartilhar o link.
+        type: text
+      - name: capa
+        label: Imagem de capa (opcional)
+        type: image
+      - name: rascunho
+        label: Rascunho (ligado = não aparece no site)
+        type: boolean
+        default: false
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: paginas
+    label: Páginas (abas novas)
+    type: collection
+    path: src/content/paginas
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: titulo
+      sort: ordem
+      order: asc
+      fields: [titulo, menu, rascunho]
+    fields:
+      - name: titulo
+        label: Título (também é o nome da aba)
+        type: string
+        required: true
+      - name: resumo
+        label: Resumo
+        description: Aparece abaixo do título, no Google e ao compartilhar o link.
+        type: text
+      - name: menu
+        label: Mostrar no menu do site
+        type: boolean
+        default: true
+      - name: ordem
+        label: Ordem no menu (número menor aparece antes)
+        type: number
+        default: 1
+      - name: rascunho
+        label: Rascunho (ligado = não aparece no site)
+        type: boolean
+        default: false
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          format: markdown
+
+  - name: galeria
+    label: Galeria de fotos
+    type: file
+    path: src/data/galeria.json
+    format: json
+    fields:
+      - name: itens
+        label: Fotos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: titulo
+            label: Legenda
+            type: string
+            required: true
+          - name: categoria
+            label: Categoria
+            description: "Escreva igual em todas as fotos do mesmo grupo, por exemplo Teatro. Vira filtro."
+            type: string
+          - name: ano
+            label: Ano
+            type: string
+          - name: imagem
+            label: Foto
+            type: image
+            required: true
+
+  - name: projetos
+    label: Projetos (produtos digitais)
+    type: file
+    path: src/data/projetos.json
+    format: json
+    fields:
+      - name: itens
+        label: Projetos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nome}"
+        fields:
+          - name: nome
+            label: Nome
+            type: string
+            required: true
+          - name: descricao
+            label: Descrição
+            type: text
+          - name: status
+            label: Situação
+            type: select
+            options:
+              values: [Em desenvolvimento, Disponível, Encerrado]
+          - name: link
+            label: Endereço do produto (deixe vazio enquanto não houver)
+            type: string
+          - name: imagem
+            label: Imagem (opcional)
+            type: image
+
+  - name: clientes
+    label: Clientes (logos)
+    type: file
+    path: src/data/clientes.json
+    format: json
+    fields:
+      - name: itens
+        label: Clientes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{nome}"
+        fields:
+          - { name: nome, label: Nome, type: string, required: true }
+          - name: logo
+            label: Logo
+            description: Sem logo, o site mostra o nome. Prefira PNG com fundo transparente ou SVG.
+            type: image
+            options:
+              extensions: [png, svg, webp, jpg, jpeg]
+          - { name: link, label: Site do cliente (opcional), type: string }
+
+  - name: publicacoes
+    label: Publicações (TCC, artigos)
+    type: file
+    path: src/data/publicacoes.json
+    format: json
+    fields:
+      - name: itens
+        label: Publicações (a mais recente primeiro)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - name: tipo
+            label: Tipo
+            type: select
+            options:
+              values: [Artigo, TCC, Capítulo de livro, Anais de evento, Outro]
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: ano, label: Ano, type: string }
+          - { name: onde, label: "Onde foi publicado (revista, instituição)", type: string }
+          - { name: resumo, label: Resumo, type: text }
+          - { name: link, label: Link para ler, type: string }
+
+  - name: docencia
+    label: Docência
+    type: file
+    path: src/data/docencia.json
+    format: json
+    fields:
+      - name: itens
+        label: Experiências (a mais recente primeiro)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{onde}"
+        fields: &experiencia
+          - { name: quando, label: Início, type: string, required: true }
+          - { name: ate, label: Fim, description: "Ex.: até hoje, a dez 2025", type: string }
+          - { name: ativo, label: Em atividade, type: boolean, default: false }
+          - { name: onde, label: Instituição, type: string, required: true }
+          - { name: funcao, label: Função, type: string }
+          - { name: texto, label: Descrição, type: text }
+          - { name: temas, label: Áreas (viram filtros), type: string, list: true }
+
+  - name: autoria
+    label: Autoria
+    type: file
+    path: src/data/autoria.json
+    format: json
+    fields:
+      - name: itens
+        label: Trabalhos (o mais recente primeiro)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{onde}"
+        fields: *experiencia
+
+  - name: formacao
+    label: Formação
+    type: file
+    path: src/data/formacao.json
+    format: json
+    fields:
+      - name: itens
+        label: Cursos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{onde}"
+        fields:
+          - { name: quando, label: Período, type: string, required: true }
+          - { name: onde, label: Curso, type: string, required: true }
+          - { name: funcao, label: Instituição, type: string }
+
+  - name: competencias
+    label: Competências
+    type: file
+    path: src/data/competencias.json
+    format: json
+    fields:
+      - name: itens
+        label: Grupos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{grupo}"
+        fields:
+          - { name: grupo, label: Grupo, type: string, required: true }
+          - { name: itens, label: Itens, type: string, list: true }
+
+  - name: servicos
+    label: Serviços
+    type: file
+    path: src/data/servicos.json
+    format: json
+    fields:
+      - name: itens
+        label: Serviços
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titulo}"
+        fields:
+          - { name: titulo, label: Título, type: string, required: true }
+          - { name: texto, label: Descrição, type: text }
+
+  - name: eventos
+    label: Seminários e eventos
+    type: file
+    path: src/data/eventos.json
+    format: json
+    fields:
+      - name: itens
+        label: Itens
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{texto}"
+        fields:
+          - { name: tipo, label: Tipo ou sigla, type: string, required: true }
+          - { name: texto, label: Nome, type: string, required: true }
+
+  - name: site
+    label: Dados gerais e página inicial
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: nome, label: Nome completo, type: string, required: true }
+      - { name: nomeCurto, label: Nome curto (topo do site), type: string, required: true }
+      - { name: descricao, label: Descrição para o Google, type: text }
+      - { name: papeis, label: Linha acima do nome, type: text }
+      - { name: resumo, label: Frase abaixo do nome, type: text }
+      - { name: fotoPerfil, label: Foto de perfil, type: image }
+      - { name: sobre, label: Sobre (um parágrafo por item), type: text, list: true }
+      - name: dados
+        label: Dados rápidos
+        type: object
+        list: true
+        fields:
+          - { name: rotulo, label: Rótulo, type: string }
+          - { name: valor, label: Valor, type: string }
+      - name: emCartaz
+        label: Em cartaz agora
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - { name: email, label: E-mail, type: string }
+      - { name: linkedin, label: LinkedIn, type: string }
+      - { name: lattes, label: Lattes, type: string }
+      - { name: cidade, label: Cidade, type: string }
+      - { name: chamadaContato, label: Chamada da página Contato, type: text }

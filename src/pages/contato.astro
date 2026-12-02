@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import servicos from '../data/servicos.json';
+---
+<Base titulo="Contato" aba="contato" descricao="Fale com Lucas Correa Araújo João sobre colaborações editoriais, projetos pedagógicos, educação bilíngue e curadoria educativa.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Vamos criar juntos?</h1>
+    <p class="guia">{site.chamadaContato}</p>
+    <div class="contato">
+      <div>
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="botao botao-linha botao-pequeno" type="button" data-copiar={site.email} data-aviso="aviso-email" data-ok="E-mail copiado.">Copiar e-mail</button>
+        <p class="aviso" id="aviso-email" aria-live="polite"></p>
+        <div class="redes">
+          <a class="botao botao-linha" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="botao botao-linha" href={site.lattes} target="_blank" rel="noopener">Currículo Lattes</a>
+        </div>
+        <p style="margin-top:1.4rem;color:var(--tinta-2)">{site.cidade}</p>
+      </div>
+      <form class="form" id="form-contato" data-email={site.email}>
+        <label><span>Seu nome</span><input type="text" name="nome" required autocomplete="name"></label>
+        <label><span>Assunto</span>
+          <select name="assunto">
+            {servicos.itens.map((s) => <option>{s.titulo}</option>)}
+            <option>Outro assunto</option>
+          </select>
+        </label>
+        <label><span>Mensagem</span><textarea name="mensagem" required></textarea></label>
+        <div><button class="botao" type="submit">Abrir no meu e-mail</button></div>
+        <p class="nota">O botão abre seu aplicativo de e-mail com a mensagem pronta. Nada é enviado por este site.</p>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const assunto = `${d.get('assunto')} | ${d.get('nome')}`;
+    const corpo = `${d.get('mensagem')}\n\n${d.get('nome')}`;
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  });
+</script>

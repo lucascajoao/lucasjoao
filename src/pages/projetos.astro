@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import projetos from '../data/projetos.json';
+import { u } from '../lib/url';
+---
+<Base titulo="Projetos" aba="projetos" descricao="Produtos digitais desenvolvidos por Lucas Correa Araújo João, como o AmigoFreela, aplicativo para freelancers.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Projetos</h1>
+    <p class="guia">Produtos digitais que desenvolvo. Cada um tem endereço próprio; esta página reúne todos.</p>
+    {projetos.itens.length > 0 ? (
+      <ul class="projetos">
+        {projetos.itens.map((p) => (
+          <li class="projeto">
+            {p.imagem && <img src={u(p.imagem)} alt="" loading="lazy">}
+            {p.status && <span class="estado">{p.status}</span>}
+            <h2>{p.nome}</h2>
+            <p>{p.descricao}</p>
+            {p.link && <p><a class="botao botao-pequeno" href={p.link} target="_blank" rel="noopener">Abrir {p.nome}</a></p>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="vazio">Nenhum projeto publicado ainda.</p>
+    )}
+  </div>
+</Base>

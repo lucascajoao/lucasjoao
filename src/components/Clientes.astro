@@ -1,0 +1,23 @@
+---
+import clientes from '../data/clientes.json';
+import { u } from '../lib/url';
+interface Props { titulo?: string }
+const { titulo = 'Quem já atendi' } = Astro.props;
+---
+{clientes.itens.length > 0 && (
+  <section class="secao">
+    <h2>{titulo}</h2>
+    <ul class="clientes">
+      {clientes.itens.map((c) => {
+        const miolo = c.logo
+          ? <img src={u(c.logo)} alt={c.nome} loading="lazy">
+          : <span>{c.nome}</span>;
+        return (
+          <li class={c.logo ? 'com-logo' : undefined}>
+            {c.link ? <a href={c.link} target="_blank" rel="noopener">{miolo}</a> : miolo}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

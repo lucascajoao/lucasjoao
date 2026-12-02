@@ -1,0 +1,10 @@
+{
+  "itens": [
+    { "grupo": "Currículo", "itens": ["IB PYP", "BNCC e PNLD", "EaD (UNIVESP)"] },
+    { "grupo": "Editorial", "itens": ["Autoria", "Edição especialista", "Revisão e elaboração"] },
+    { "grupo": "Pedagógico", "itens": ["Curadoria pedagógica", "Portfólios investigativos", "Avaliação formativa"] },
+    { "grupo": "Conteúdo", "itens": ["Arte afro-brasileira", "Artes cênicas", "Bilíngue PT–EN"] },
+    { "grupo": "Cênico", "itens": ["Direção teatral", "Dramaturgia", "Processos criativos"] },
+    { "grupo": "Gestão", "itens": ["Gestão escolar", "Curadoria de exposições", "Projetos culturais"] }
+  ]
+}

@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import galeria from '../data/galeria.json';
+import Clientes from '../components/Clientes.astro';
+import { u } from '../lib/url';
+
+const temFotos = galeria.itens.some((f) => f.imagem);
+const frentes = [
+  { href: '/trajetoria/', nome: 'Sala de aula', areas: 'Arte, Teatro e Inglês', texto: 'Escolas, turmas e o que ensinei em cada uma, de 2018 até hoje.' },
+  { href: '/autoria/', nome: 'Materiais didáticos', areas: 'Revisão, edição e autoria', texto: 'Livros e materiais de Arte, de inglês e bilíngues, para coleções do PNLD e plataformas digitais.' },
+  { href: '/pesquisa/', nome: 'Pesquisa', areas: 'Curadoria, artes cênicas e educação', texto: 'Publicações acadêmicas, com a dissertação completa, PDF, DOI e citação pronta para copiar.' },
+];
+const portas = [
+  { href: '/projetos/', nome: 'Projetos', texto: 'Produtos digitais que desenvolvo, cada um com endereço próprio.' },
+  ...(temFotos ? [{ href: '/galeria/', nome: 'Galeria', texto: 'Fotos de processos de teatro, artes visuais e materiais publicados.' }] : []),
+  { href: '/escritos/', nome: 'Escritos', texto: 'Textos sobre arte, educação e curadoria.' },
+];
+const [primeiro, ...resto] = site.nome.split(' ');
+const meio = Math.ceil((resto.length + 1) / 2) - 1;
+const linha1 = [primeiro, ...resto.slice(0, meio)].join(' ');
+const linha2 = resto.slice(meio).join(' ');
+
+const inicio = new URL(u('/'), Astro.site).href;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': inicio + '#pessoa',
+    name: site.nome,
+    alternateName: site.nomeCurto,
+    description: site.descricao,
+    url: inicio,
+    ...(site.fotoPerfil ? { image: new URL(u(site.fotoPerfil), Astro.site).href } : {}),
+    jobTitle: 'Professor de Arte e Teatro, autor de materiais didáticos',
+    sameAs: [site.linkedin, site.lattes],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade de São Paulo' },
+    knowsLanguage: ['pt-BR', 'en', 'es'],
+    address: { '@type': 'PostalAddress', addressLocality: 'Santos', addressRegion: 'SP', addressCountry: 'BR' },
+  },
+};
+---
+<Base aba="inicio" tipo="profile" jsonld={jsonld}>
+  <div class="pagina">
+    <div class="palco">
+      <p class="papeis">{site.papeis}</p>
+      <h1 class="nome" id="nome">
+        <span class="nome-base">{linha1}<br>{linha2}</span>
+        <span class="nome-luz" aria-hidden="true">{linha1}<br>{linha2}</span>
+      </h1>
+      <p class="resumo">{site.resumo}</p>
+      <div class="acoes">
+        <a class="botao" href={u('/contato/')}>Falar comigo</a>
+        <a class="botao botao-linha" href={u('/pesquisa/')}>Ler a dissertação</a>
+      </div>
+    </div>
+
+    {site.emCartaz.length > 0 && (
+      <section class="secao">
+        <h2>Em cartaz agora</h2>
+        <ul class="pares">
+          {site.emCartaz.map((c) => <li><h3>{c.titulo}</h3><p>{c.texto}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="secao">
+      <h2>Três frentes de atuação</h2>
+      <nav class="frentes" aria-label="Frentes de atuação">
+        {frentes.map((f) => <a class="frente" href={u(f.href)}><em>{f.areas}</em><strong>{f.nome}</strong><span>{f.texto}</span></a>)}
+      </nav>
+    </section>
+
+    <Clientes />
+
+    <section class="secao">
+      <h2>Também por aqui</h2>
+      <nav class="portas" aria-label="Outras seções">
+        {portas.map((p) => <a href={u(p.href)}><strong>{p.nome}</strong><span>{p.texto}</span></a>)}
+      </nav>
+    </section>
+
+    <section class="secao">
+      <h2>Sobre</h2>
+      <div class="sobre">
+        <div class="retrato">
+          {site.fotoPerfil
+            ? <img src={u(site.fotoPerfil)} alt={`Retrato de ${site.nome}`} width="640" height="800">
+            : <span aria-hidden="true">LJ</span>}
+        </div>
+        <div class="sobre-texto">
+          {site.sobre.map((p) => <p>{p}</p>)}
+          <dl class="lista-dados">
+            {site.dados.map((d) => <div><dt>{d.rotulo}</dt><dd>{d.valor}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Refletor sobre o nome: cruza uma vez na abertura e depois segue o ponteiro.
+  const nome = document.getElementById('nome');
+  const luz = nome?.querySelector<HTMLElement>('.nome-luz');
+  if (nome && luz && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const repouso = { x: 50, y: 50, r: 150 };
+    let alvo = { x: 120, y: 50, r: 26 };
+    const atual = { x: -30, y: 50, r: 26 };
+    let rodando = false;
+    const passo = () => {
+      atual.x += (alvo.x - atual.x) * 0.09;
+      atual.y += (alvo.y - atual.y) * 0.09;
+      atual.r += (alvo.r - atual.r) * 0.09;
+      luz.style.setProperty('--mx', atual.x.toFixed(2) + '%');
+      luz.style.setProperty('--my', atual.y.toFixed(2) + '%');
+      luz.style.setProperty('--raio', atual.r.toFixed(2) + 'vmax');
+      if (Math.abs(alvo.x - atual.x) + Math.abs(alvo.y - atual.y) + Math.abs(alvo.r - atual.r) > 0.15) requestAnimationFrame(passo);
+      else rodando = false;
+    };
+    const ir = (x: number, y: number, r: number) => { alvo = { x, y, r }; if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
+    ir(120, 50, 26);
+    setTimeout(() => ir(repouso.x, repouso.y, repouso.r), 1300);
+    nome.addEventListener('pointermove', (e) => {
+      const c = nome.getBoundingClientRect();
+      ir(((e.clientX - c.left) / c.width) * 100, ((e.clientY - c.top) / c.height) * 100, 24);
+    });
+    nome.addEventListener('pointerleave', () => ir(repouso.x, repouso.y, repouso.r));
+  }
+</script>

@@ -1,0 +1,27 @@
+{
+  "nome": "Lucas Correa Araújo João",
+  "nomeCurto": "Lucas João",
+  "descricao": "Professor de Arte e Teatro, autor de materiais didáticos e pesquisador da curadoria como ato pedagógico. Santos, SP.",
+  "papeis": "Professor de Arte e Teatro, autor de materiais didáticos e pesquisador. Santos, SP.",
+  "resumo": "Educador bilíngue e mestre em Artes Cênicas pela USP. Pesquiso a curadoria como ato pedagógico.",
+  "fotoPerfil": "",
+  "sobre": [
+    "Dou aulas de Arte, Teatro e inglês desde 2018, em escolas públicas, particulares e internacionais da Baixada Santista. Em paralelo, escrevo e edito materiais didáticos de Arte alinhados à BNCC e ao PNLD, com ênfase em arte afro-brasileira, diáspora e contemporaneidade.",
+    "No mestrado na ECA-USP, investiguei como festivais de artes cênicas fazem da curadoria uma prática educativa. Esse cruzamento entre curadoria, pedagogia e criação artística orienta meu trabalho dentro e fora da sala de aula."
+  ],
+  "dados": [
+    { "rotulo": "Idiomas", "valor": "Português nativo, inglês C1, espanhol intermediário" },
+    { "rotulo": "Currículos", "valor": "IB PYP, BNCC e PNLD" },
+    { "rotulo": "Temas", "valor": "Arte afro-brasileira, curadoria pedagógica, educação bilíngue" },
+    { "rotulo": "Base", "valor": "Santos, São Paulo" }
+  ],
+  "emCartaz": [
+    { "titulo": "Escola Verde", "texto": "Arte do 6º ao 9º ano, teatro extracurricular e projetos bilíngues nas unidades Itararé e Praia, em Santos." },
+    { "titulo": "Editora Opet", "texto": "Autoria de coleção de Arte para o Ensino Médio, com ênfase em arte afro-brasileira, diáspora e contemporaneidade." }
+  ],
+  "email": "lucascajoao@gmail.com",
+  "linkedin": "https://linkedin.com/in/lucasjoao",
+  "lattes": "http://lattes.cnpq.br/7502828368012341",
+  "cidade": "Santos, São Paulo, Brasil",
+  "chamadaContato": "Aberto a colaborações editoriais, projetos pedagógicos, consultoria em educação bilíngue e curadoria educativa."
+}

@@ -1,0 +1,10 @@
+---
+interface Props { para: string; temas: string[]; rotulo: string }
+const { para, temas, rotulo } = Astro.props;
+---
+{temas.length > 1 && (
+  <div class="filtros" role="group" aria-label={rotulo} data-filtros={para}>
+    <button type="button" data-tema="" aria-pressed="true">Tudo</button>
+    {temas.map((t) => <button type="button" data-tema={t} aria-pressed="false">{t}</button>)}
+  </div>
+)}

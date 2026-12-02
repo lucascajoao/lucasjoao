@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Marcos from '../components/Marcos.astro';
+import Filtros from '../components/Filtros.astro';
+import docencia from '../data/docencia.json';
+import formacao from '../data/formacao.json';
+import competencias from '../data/competencias.json';
+import site from '../data/site.json';
+
+const temas = [...new Set(docencia.itens.flatMap((d) => d.temas))];
+---
+<Base titulo="Trajetória" aba="trajetoria" descricao="Onde Lucas Correa Araújo João ensinou Arte, Teatro e inglês desde 2018, sua formação acadêmica e suas competências.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Trajetória</h1>
+    <p class="guia">Sala de aula em três frentes: Arte, Teatro e Inglês. Abaixo, onde ensinei, o que estudei e o que sei fazer.</p>
+    <nav class="filtros" aria-label="Partes desta página">
+      <a href="#docencia">Docência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#competencias">Competências</a>
+    </nav>
+
+    <section class="secao" id="docencia">
+      <h2>Docência</h2>
+      <Filtros para="lista-docencia" temas={temas} rotulo="Filtrar docência por área" />
+      <p class="contagem" data-contagem="lista-docencia" data-um="experiência" data-varios="experiências" aria-live="polite"></p>
+      <Marcos itens={docencia.itens} id="lista-docencia" filtravel />
+    </section>
+
+    <section class="secao" id="formacao">
+      <h2>Formação</h2>
+      <Marcos itens={formacao.itens} />
+      <p style="margin-top:1.4rem">Cursos e certificações adicionais estão no <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a> e no <a href={site.lattes} target="_blank" rel="noopener">Currículo Lattes</a>.</p>
+    </section>
+
+    <section class="secao" id="competencias">
+      <h2>Competências</h2>
+      <div class="competencias">
+        {competencias.itens.map((c) => (
+          <div>
+            <h3>{c.grupo}</h3>
+            <ul>{c.itens.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

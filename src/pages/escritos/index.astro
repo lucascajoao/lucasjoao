@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Filtros from '../../components/Filtros.astro';
+import { u, dataLonga } from '../../lib/url';
+
+const posts = (await getCollection('escritos', (p) => !p.data.rascunho))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+const temas = [...new Set(posts.flatMap((p) => p.data.temas))];
+---
+<Base titulo="Escritos" aba="escritos" descricao="Textos de Lucas Correa Araújo João sobre arte, educação e curadoria.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Escritos</h1>
+    <p class="guia">Textos sobre arte, educação e curadoria.</p>
+    {posts.length > 0 ? (
+      <Fragment>
+        {posts.length > 3 && (
+          <label class="busca"><span>Buscar nos textos</span><input type="search" data-busca="lista-posts" placeholder="Ex.: curadoria" autocomplete="off"></label>
+        )}
+        <Filtros para="lista-posts" temas={temas} rotulo="Filtrar por tema" />
+        <ul class="posts" id="lista-posts" data-filtravel>
+          {posts.map((p) => (
+            <li data-temas={p.data.temas.join('|')}>
+              <a href={u(`/escritos/${p.id}/`)}>
+                <span class="meta"><time datetime={p.data.data.toISOString().slice(0, 10)}>{dataLonga(p.data.data)}</time>{p.data.temas.length > 0 && ` | ${p.data.temas.join(', ')}`}</span>
+                <h2>{p.data.titulo}</h2>
+                {p.data.resumo && <p>{p.data.resumo}</p>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="vazio" data-vazio="lista-posts" hidden>Nenhum texto com esse termo. Limpe a busca ou escolha "Tudo" para ver todos.</p>
+      </Fragment>
+    ) : (
+      <p class="vazio">Ainda não há textos publicados.</p>
+    )}
+  </div>
+</Base>

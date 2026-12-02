@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Marcos from '../components/Marcos.astro';
+import Filtros from '../components/Filtros.astro';
+import autoria from '../data/autoria.json';
+import servicos from '../data/servicos.json';
+import Clientes from '../components/Clientes.astro';
+import { u } from '../lib/url';
+
+const temas = [...new Set(autoria.itens.flatMap((d) => d.temas))];
+---
+<Base titulo="Autoria" aba="autoria" descricao="Revisão, edição e autoria de materiais didáticos de Arte, de inglês e bilíngues, por Lucas Correa Araújo João, para o PNLD e plataformas digitais.">
+  <div class="pagina">
+    <h1 class="titulo-pagina">Autoria</h1>
+    <p class="guia">Revisão, edição e autoria de materiais didáticos de Arte, de inglês e bilíngues.</p>
+    <Filtros para="lista-autoria" temas={temas} rotulo="Filtrar por função" />
+    <p class="contagem" data-contagem="lista-autoria" data-um="trabalho" data-varios="trabalhos" aria-live="polite"></p>
+    <Marcos itens={autoria.itens} id="lista-autoria" filtravel />
+
+    <Clientes titulo="Clientes" />
+
+    <section class="secao">
+      <h2>Como posso colaborar</h2>
+      <ul class="pares">
+        {servicos.itens.map((s) => <li><h3>{s.titulo}</h3><p>{s.texto}</p></li>)}
+      </ul>
+      <p style="margin-top:1.6rem"><a class="botao" href={u('/contato/')}>Propor um projeto</a></p>
+    </section>
+  </div>
+</Base>

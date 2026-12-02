@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { RESERVADOS } from '../lib/url';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas', (p) => !p.data.rascunho && !RESERVADOS.includes(p.id));
+  return paginas.map((pagina) => ({ params: { pagina: pagina.id }, props: { pagina } }));
+}
+const { pagina } = Astro.props;
+const { Content } = await render(pagina);
+---
+<Base titulo={pagina.data.titulo} descricao={pagina.data.resumo || undefined} aba={pagina.id}>
+  <div class="pagina">
+    <h1 class="titulo-pagina">{pagina.data.titulo}</h1>
+    {pagina.data.resumo && <p class="guia">{pagina.data.resumo}</p>}
+    <div class="prosa artigo"><Content /></div>
+  </div>
+</Base>

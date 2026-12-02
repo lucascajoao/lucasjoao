@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base titulo="Página não encontrada" semIndice>
+  <div class="pagina">
+    <h1 class="titulo-pagina">Página não encontrada</h1>
+    <p class="guia">Este endereço não existe ou mudou de lugar.</p>
+    <div class="acoes">
+      <a class="botao" href={u('/')}>Ir para o início</a>
+      <a class="botao botao-linha" href={u('/escritos/')}>Ver os escritos</a>
+    </div>
+  </div>
+</Base>
