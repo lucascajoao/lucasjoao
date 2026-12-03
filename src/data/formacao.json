@@ -1,11 +1,46 @@
 {
   "itens": [
-    { "quando": "2023 a 2025", "onde": "Mestrado em Artes Cênicas", "funcao": "Universidade de São Paulo (USP), ECA" },
-    { "quando": "2025", "onde": "Licenciatura em Letras, Português e Inglês", "funcao": "Universidade Santa Cecília (UNISANTA)" },
-    { "quando": "Mar a ago 2025", "onde": "Extensão em Educação Bilíngue Crítica", "funcao": "Universidade Estadual de Londrina (UEL)" },
-    { "quando": "2023 a 2025", "onde": "Especialização em Processos Didático-Pedagógicos (EaD)", "funcao": "UNIVESP" },
-    { "quando": "2023 a 2024", "onde": "MBA em Gestão Escolar", "funcao": "USP / Esalq" },
-    { "quando": "2022 a 2024", "onde": "Licenciatura em Pedagogia", "funcao": "Universidade Católica de Santos" },
-    { "quando": "2019 a 2022", "onde": "Licenciatura em Artes Cênicas", "funcao": "Universidade de São Paulo (USP)" }
+    {
+      "quando": "2023 a 2025",
+      "onde": "Mestrado em Artes Cênicas",
+      "funcao": "Universidade de São Paulo (USP), ECA",
+      "logo": "/media/usp.png"
+    },
+    {
+      "quando": "2025",
+      "onde": "Licenciatura em Letras, Português/Inglês",
+      "funcao": "Universidade Santa Cecília (UNISANTA)",
+      "logo": "/media/unisanta.png"
+    },
+    {
+      "quando": "Mar a ago 2025",
+      "onde": "Extensão em Educação Bilíngue Crítica",
+      "funcao": "Universidade Estadual de Londrina (UEL)",
+      "logo": "/media/uel.png"
+    },
+    {
+      "quando": "2023 a 2025",
+      "onde": "Especialização em Processos Didático-Pedagógicos (EaD)",
+      "funcao": "UNIVESP",
+      "logo": "/media/univesp.png"
+    },
+    {
+      "quando": "2023 a 2024",
+      "onde": "MBA em Gestão Escolar",
+      "funcao": "USP / Esalq",
+      "logo": "/media/usp.png"
+    },
+    {
+      "quando": "2022 a 2024",
+      "onde": "Licenciatura em Pedagogia",
+      "funcao": "Universidade Católica de Santos",
+      "logo": "/media/universidade-catolica-de-santos.png"
+    },
+    {
+      "quando": "2019 a 2022",
+      "onde": "Licenciatura em Artes Cênicas",
+      "funcao": "Universidade de São Paulo (USP)",
+      "logo": "/media/usp.png"
+    }
   ]
 }
