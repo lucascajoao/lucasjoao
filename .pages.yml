@@ -4,7 +4,6 @@
 media:
   input: public/media
   output: /media
-  rename: safe
   categories: [image]
 
 content:
@@ -16,8 +15,10 @@ content:
     filename: "{primary}.md"
     view:
       primary: titulo
-      sort: data
-      order: desc
+      sort: [data, titulo]
+      default:
+        sort: data
+        order: desc
       fields: [titulo, data, rascunho]
     fields:
       - name: titulo
@@ -58,8 +59,10 @@ content:
     filename: "{primary}.md"
     view:
       primary: titulo
-      sort: ordem
-      order: asc
+      sort: [ordem, titulo]
+      default:
+        sort: ordem
+        order: asc
       fields: [titulo, menu, rascunho]
     fields:
       - name: titulo
