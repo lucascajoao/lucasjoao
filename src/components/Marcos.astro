@@ -1,12 +1,16 @@
 ---
-interface Item { quando: string; ate?: string; ativo?: boolean; onde: string; funcao?: string; texto?: string; temas?: string[] }
+import { u } from '../lib/url';
+interface Item { quando: string; ate?: string; ativo?: boolean; onde: string; funcao?: string; texto?: string; temas?: string[]; logo?: string }
 interface Props { itens: Item[]; id?: string; filtravel?: boolean }
 const { itens, id, filtravel = false } = Astro.props;
 ---
 <ol class="marcos" id={id} data-filtravel={filtravel ? '' : undefined}>
   {itens.map((i) => (
     <li class="marco" data-temas={(i.temas || []).join('|')}>
-      <div class="quando">{i.quando}{i.ate && <small>{i.ate}</small>}</div>
+      <div class="quando">
+        {i.quando}{i.ate && <small>{i.ate}</small>}
+        {i.logo && <span class="marco-logo"><img src={u(i.logo)} alt={i.funcao && !i.texto ? i.funcao : i.onde} loading="lazy"></span>}
+      </div>
       <div>
         <h3>{i.onde}{i.ativo && <span class="ativo">Em atividade</span>}</h3>
         {i.funcao && <p class="funcao">{i.funcao}</p>}

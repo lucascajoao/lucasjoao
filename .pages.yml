@@ -223,6 +223,7 @@ content:
           - { name: funcao, label: Função, type: string }
           - { name: texto, label: Descrição, type: text }
           - { name: temas, label: Áreas (viram filtros), type: string, list: true }
+          - { name: logo, label: Logo da instituição (opcional), type: image }
 
   - name: autoria
     label: Autoria
@@ -256,6 +257,7 @@ content:
           - { name: quando, label: Período, type: string, required: true }
           - { name: onde, label: Curso, type: string, required: true }
           - { name: funcao, label: Instituição, type: string }
+          - { name: logo, label: Logo da instituição (opcional), type: image }
 
   - name: competencias
     label: Competências
