@@ -1,12 +1,39 @@
 {
   "itens": [
-    { "nome": "Editora Construir", "logo": "", "link": "" },
-    { "nome": "Editora Opet", "logo": "", "link": "" },
-    { "nome": "2014 Soluções Editoriais", "logo": "", "link": "" },
-    { "nome": "Poliedro", "logo": "", "link": "" },
-    { "nome": "Fundação Vanzolini / Governo do Estado de São Paulo", "logo": "", "link": "" },
-    { "nome": "Stellare / Multiverso das Letras", "logo": "", "link": "" },
-    { "nome": "Editora Prosa Nova", "logo": "", "link": "" },
-    { "nome": "Mar Aberto Soluções Editoriais (SESC/FTD)", "logo": "", "link": "" }
+    {
+      "nome": "Editora Construir",
+      "logo": "/media/editora-construir.png"
+    },
+    {
+      "nome": "Editora Opet",
+      "logo": "/media/editora-opet.png"
+    },
+    {
+      "nome": "2014 Soluções Editoriais / Conexia",
+      "logo": "/media/2014-solucoes-editoriais.png"
+    },
+    {
+      "nome": "Poliedro",
+      "logo": "/media/poliedro.png"
+    },
+    {
+      "nome": "Fundação Vanzolini / Governo do Estado de São Paulo",
+      "logo": "/media/governo-sp-educacao.png"
+    },
+    {
+      "nome": "Stellare / Multiverso das Letras",
+      "logo": "/media/multiverso-das-letras.png"
+    },
+    {
+      "nome": "Editora Prosa Nova",
+      "logo": "/media/editora-prosa-nova.png"
+    },
+    {
+      "nome": "Mar Aberto Soluções Editoriais (SESC/FTD)"
+    },
+    {
+      "nome": "Camino Education",
+      "logo": "/media/camino-education.png"
+    }
   ]
 }
