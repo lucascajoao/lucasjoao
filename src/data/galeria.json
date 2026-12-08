@@ -1,3 +1,16 @@
 {
-  "itens": []
+  "itens": [
+    {
+      "titulo": "Estudo sobre máscaras com o 7º ano.",
+      "categoria": "Arte",
+      "ano": "2023",
+      "imagem": "/media/2023-02-16_IMG_2183.jpg"
+    },
+    {
+      "titulo": "Exploração de materiais com Educação Infantil (2 anos).",
+      "categoria": "Arte",
+      "ano": "2023",
+      "imagem": "/media/2023-02-27_IMG_2540.jpg"
+    }
+  ]
 }
