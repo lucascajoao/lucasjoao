@@ -1,0 +1,46 @@
+---
+// Página de links para a bio do Instagram: lucasjoao.com.br/links
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import galeria from '../data/galeria.json';
+import { destaque } from '../lib/produtos';
+import { u } from '../lib/url';
+
+const temFotos = galeria.itens.some((f) => f.imagem);
+const links = [
+  { href: u('/'), nome: 'Portfólio completo', texto: 'Página inicial do site' },
+  { href: u('/trajetoria/'), nome: 'Sala de aula', texto: 'Arte, Teatro e Inglês' },
+  { href: u('/autoria/'), nome: 'Materiais didáticos', texto: 'Revisão, edição e autoria' },
+  { href: u('/pesquisa/'), nome: 'Pesquisa', texto: 'Dissertação de mestrado (USP)' },
+  ...(temFotos ? [{ href: u('/galeria/'), nome: 'Galeria', texto: 'Fotos de aulas e processos' }] : []),
+  { href: u('/escritos/'), nome: 'Escritos', texto: 'Textos sobre arte e educação' },
+  { href: u('/contato/'), nome: 'Contato', texto: 'Colaborações e projetos' },
+];
+---
+<Base titulo="Links" enxuto descricao={site.descricao}>
+  <div class="links">
+    {site.fotoPerfil && <img class="links-foto" src={u(site.fotoPerfil)} alt={`Retrato de ${site.nome}`} width="160" height="160">}
+    <h1>{site.nomeCurto}</h1>
+    <p class="links-papeis">{site.papeis}</p>
+
+    {destaque?.link && (
+      <a class="links-destaque" href={destaque.link} target="_blank" rel="noopener">
+        {destaque.imagem && <span class="destaque-logo"><img src={u(destaque.imagem)} alt=""></span>}
+        <strong>{destaque.nome}</strong>
+        <span>{destaque.descricao}</span>
+        <em>Conhecer →</em>
+      </a>
+    )}
+
+    <nav class="links-lista" aria-label="Links">
+      {links.map((l) => <a href={l.href}><strong>{l.nome}</strong><span>{l.texto}</span></a>)}
+    </nav>
+
+    <p class="links-rodape">
+      <a href={site.linkedin} target="_blank" rel="noopener me">LinkedIn</a>
+      <a href={site.lattes} target="_blank" rel="noopener me">Lattes</a>
+      <a href={`mailto:${site.email}`}>E-mail</a>
+      <button class="tema" id="tema" type="button">Tema claro</button>
+    </p>
+  </div>
+</Base>

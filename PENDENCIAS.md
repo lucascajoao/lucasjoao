@@ -85,6 +85,13 @@ Para cada um: período, função (revisão, edição ou autoria), área (Arte, i
 - Painel: Pages CMS, para uso no computador.
 - Sem anúncios no site pessoal.
 
+## Próxima rodada com o Claude (anotado em 08/12/2026)
+
+- [x] Site muito textual: usar as fotos da Galeria em outras partes do portfólio (página inicial, Trajetória, Autoria, Pesquisa), não só na aba Galeria.
+- [x] Menu no celular (abas escondidas à direita) e botão "Ver meu trabalho" no topo.
+- [x] Área de Produtos para os produtos digitais.
+- [x] Página de links para a bio do Instagram (tipo Linktree), em lucasjoao.com.br/links: botões para as áreas do site e o AmigoFreela em destaque. Endereço: https://amigofreela.com.br. Logos (PNG transparente, horizontal e símbolo, versões fundo claro/escuro) em `C:\Users\User\Documents\AmigoFreela logo\png-transparente\`. Usar também no cartão da aba Projetos.
+
 ## Ideias para depois
 
 - Material gratuito em PDF em troca do e-mail, para montar uma lista de contatos.

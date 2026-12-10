@@ -17,8 +17,9 @@ interface Props {
   lang?: string;
   jsonld?: object;
   semIndice?: boolean;
+  enxuto?: boolean;
 }
-const { titulo, descricao, imagem, tipo = 'website', aba = '', lang = 'pt-BR', jsonld, semIndice = false } = Astro.props;
+const { titulo, descricao, imagem, tipo = 'website', aba = '', lang = 'pt-BR', jsonld, semIndice = false, enxuto = false } = Astro.props;
 
 const tituloCompleto = titulo
   ? `${titulo} | ${site.nome}`
@@ -36,7 +37,7 @@ const abas = [
   { id: 'trajetoria', nome: 'Trajetória', href: '/trajetoria/' },
   { id: 'autoria', nome: 'Autoria', href: '/autoria/' },
   { id: 'pesquisa', nome: 'Pesquisa', href: '/pesquisa/' },
-  { id: 'projetos', nome: 'Projetos', href: '/projetos/' },
+  { id: 'projetos', nome: 'Produtos', href: '/projetos/' },
   ...(temFotos ? [{ id: 'galeria', nome: 'Galeria', href: '/galeria/' }] : []),
   { id: 'escritos', nome: 'Escritos', href: '/escritos/' },
   ...paginasNoMenu.map((p) => ({ id: p.id, nome: p.data.titulo, href: `/${p.id}/` })),
@@ -73,7 +74,7 @@ const abas = [
 <body>
 <a class="pular" href="#conteudo">{lang === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}</a>
 
-<header class="topo">
+{!enxuto && <header class="topo">
   <div class="miolo topo-linha">
     <a class="marca" href={u('/')}>{site.nomeCurto}</a>
     <button class="tema" id="tema" type="button">Tema claro</button>
@@ -83,13 +84,13 @@ const abas = [
       <a href={u(a.href)} aria-current={a.id === aba ? 'page' : undefined}>{a.nome}</a>
     ))}
   </nav>
-</header>
+</header>}
 
-<main id="conteudo" class="miolo">
+<main id="conteudo" class={enxuto ? undefined : "miolo"}>
   <slot />
 </main>
 
-<footer class="rodape">
+{!enxuto && <footer class="rodape">
   <div class="miolo">
     <span>© {new Date().getFullYear()} {site.nome}</span>
     <nav aria-label="Outros links">
@@ -98,7 +99,7 @@ const abas = [
       {lang === 'en' ? <a href={u('/')} hreflang="pt-BR">Português</a> : <a href={u('/en/')} hreflang="en">English</a>}
     </nav>
   </div>
-</footer>
+</footer>}
 
 <script>
   const semAcento = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

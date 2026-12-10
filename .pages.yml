@@ -122,7 +122,7 @@ content:
             required: true
 
   - name: projetos
-    label: Projetos (produtos digitais)
+    label: Produtos (o primeiro da lista fica em destaque)
     type: file
     path: src/data/projetos.json
     format: json

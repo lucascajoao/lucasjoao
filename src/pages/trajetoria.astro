@@ -1,4 +1,5 @@
 ---
+import Fotos from '../components/Fotos.astro';
 import Base from '../layouts/Base.astro';
 import Marcos from '../components/Marcos.astro';
 import Filtros from '../components/Filtros.astro';
@@ -13,6 +14,7 @@ const temas = [...new Set(docencia.itens.flatMap((d) => d.temas))];
   <div class="pagina">
     <h1 class="titulo-pagina">Trajetória</h1>
     <p class="guia">Sala de aula em três frentes: Arte, Teatro e Inglês. Abaixo, onde ensinei, o que estudei e o que sei fazer.</p>
+    <Fotos titulo="Registros de aula" de={4} quantas={4} />
     <nav class="filtros" aria-label="Partes desta página">
       <a href="#docencia">Docência</a>
       <a href="#formacao">Formação</a>

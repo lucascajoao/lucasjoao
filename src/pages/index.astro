@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import galeria from '../data/galeria.json';
 import Clientes from '../components/Clientes.astro';
+import Fotos from '../components/Fotos.astro';
+import Destaque from '../components/Destaque.astro';
 import { u } from '../lib/url';
 
 const temFotos = galeria.itens.some((f) => f.imagem);
@@ -12,7 +14,7 @@ const frentes = [
   { href: '/pesquisa/', nome: 'Pesquisa', areas: 'Curadoria, artes cênicas e educação', texto: 'Publicações acadêmicas, com a dissertação completa, PDF, DOI e citação pronta para copiar.' },
 ];
 const portas = [
-  { href: '/projetos/', nome: 'Projetos', texto: 'Produtos digitais que desenvolvo, cada um com endereço próprio.' },
+  { href: '/projetos/', nome: 'Produtos', texto: 'Produtos digitais que desenvolvo, cada um com endereço próprio.' },
   ...(temFotos ? [{ href: '/galeria/', nome: 'Galeria', texto: 'Fotos de processos de teatro, artes visuais e materiais publicados.' }] : []),
   { href: '/escritos/', nome: 'Escritos', texto: 'Textos sobre arte, educação e curadoria.' },
 ];
@@ -51,8 +53,8 @@ const jsonld = {
       </h1>
       <p class="resumo">{site.resumo}</p>
       <div class="acoes">
-        <a class="botao" href={u('/contato/')}>Falar comigo</a>
-        <a class="botao botao-linha" href={u('/pesquisa/')}>Ler a dissertação</a>
+        <a class="botao" href="#trabalho">Ver meu trabalho</a>
+        <a class="botao botao-linha" href={u('/contato/')}>Falar comigo</a>
       </div>
     </div>
 
@@ -65,14 +67,18 @@ const jsonld = {
       </section>
     )}
 
-    <section class="secao">
+    <section class="secao" id="trabalho">
       <h2>Três frentes de atuação</h2>
       <nav class="frentes" aria-label="Frentes de atuação">
         {frentes.map((f) => <a class="frente" href={u(f.href)}><em>{f.areas}</em><strong>{f.nome}</strong><span>{f.texto}</span></a>)}
       </nav>
     </section>
 
+    <Fotos titulo="Na sala de aula" de={0} quantas={4} />
+
     <Clientes />
+
+    <Destaque />
 
     <section class="secao">
       <h2>Também por aqui</h2>

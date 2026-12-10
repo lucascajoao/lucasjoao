@@ -1,17 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import projetos from '../data/projetos.json';
+import { produtos } from '../lib/produtos';
 import { u } from '../lib/url';
 ---
-<Base titulo="Projetos" aba="projetos" descricao="Produtos digitais desenvolvidos por Lucas Correa Araújo João, como o AmigoFreela, aplicativo para freelancers.">
+<Base titulo="Produtos" aba="projetos" descricao="Produtos digitais desenvolvidos por Lucas Correa Araújo João, como o AmigoFreela, aplicativo para freelancers.">
   <div class="pagina">
-    <h1 class="titulo-pagina">Projetos</h1>
-    <p class="guia">Produtos digitais que desenvolvo. Cada um tem endereço próprio; esta página reúne todos.</p>
-    {projetos.itens.length > 0 ? (
+    <h1 class="titulo-pagina">Produtos</h1>
+    <p class="guia">Produtos digitais que desenvolvo. Cada um tem endereço próprio; esta página reúne todos e recebe os próximos lançamentos.</p>
+    {produtos.length > 0 ? (
       <ul class="projetos">
-        {projetos.itens.map((p) => (
+        {produtos.map((p) => (
           <li class="projeto">
-            {p.imagem && <img src={u(p.imagem)} alt="" loading="lazy">}
+            {p.imagem && <span class="destaque-logo"><img src={u(p.imagem)} alt={p.nome} loading="lazy"></span>}
             {p.status && <span class="estado">{p.status}</span>}
             <h2>{p.nome}</h2>
             <p>{p.descricao}</p>
@@ -20,7 +20,7 @@ import { u } from '../lib/url';
         ))}
       </ul>
     ) : (
-      <p class="vazio">Nenhum projeto publicado ainda.</p>
+      <p class="vazio">Nenhum produto publicado ainda.</p>
     )}
   </div>
 </Base>

@@ -1,0 +1,30 @@
+---
+// Faixa de fotos da Galeria para outras páginas. "de" escolhe a partir de qual foto começar,
+// para que cada página mostre fotos diferentes.
+import galeria from '../data/galeria.json';
+import { u } from '../lib/url';
+
+interface Props { titulo?: string; de?: number; quantas?: number }
+const { titulo = 'Na sala de aula', de = 0, quantas = 4 } = Astro.props;
+
+const todas = galeria.itens.filter((f) => f.imagem);
+const fotos = todas.length <= quantas
+  ? todas
+  : Array.from({ length: quantas }, (_, i) => todas[(de + i) % todas.length]);
+---
+{fotos.length > 0 && (
+  <section class="secao">
+    <h2>{titulo}</h2>
+    <ul class="mosaico">
+      {fotos.map((f) => (
+        <li>
+          <a href={u('/galeria/')}>
+            <img src={u(f.imagem)} alt={f.titulo} loading="lazy">
+            <span>{f.titulo}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mais"><a href={u('/galeria/')}>Ver todas as fotos →</a></p>
+  </section>
+)}

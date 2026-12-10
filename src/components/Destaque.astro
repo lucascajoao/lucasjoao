@@ -1,0 +1,21 @@
+---
+import { destaque } from '../lib/produtos';
+import { u } from '../lib/url';
+---
+{destaque && (
+  <section class="secao">
+    <h2>Produto em destaque</h2>
+    <div class="destaque">
+      {destaque.imagem && <span class="destaque-logo"><img src={u(destaque.imagem)} alt={destaque.nome} loading="lazy"></span>}
+      <div>
+        {destaque.status && <span class="estado">{destaque.status}</span>}
+        <h3>{destaque.nome}</h3>
+        <p>{destaque.descricao}</p>
+        <div class="acoes">
+          {destaque.link && <a class="botao" href={destaque.link} target="_blank" rel="noopener">Conhecer o {destaque.nome}</a>}
+          <a class="botao botao-linha" href={u('/projetos/')}>Todos os produtos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

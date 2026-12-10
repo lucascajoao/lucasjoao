@@ -13,4 +13,4 @@ export function dataLonga(d: Date): string {
 }
 
 /** Abas fixas do site: uma página criada no painel não pode usar um destes endereços. */
-export const RESERVADOS = ['trajetoria', 'autoria', 'pesquisa', 'projetos', 'galeria', 'escritos', 'contato', 'en', '404', 'media', 'rss.xml', 'robots.txt'];
+export const RESERVADOS = ['trajetoria', 'autoria', 'pesquisa', 'projetos', 'galeria', 'escritos', 'contato', 'links', 'en', '404', 'media', 'rss.xml', 'robots.txt'];
